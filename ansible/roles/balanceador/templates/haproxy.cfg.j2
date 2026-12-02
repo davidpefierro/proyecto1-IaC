@@ -12,6 +12,10 @@ defaults
     mode    http
     option  httplog
     option  dontlognull
+    # Si un web no responde, la petición se reintenta en otro al momento,
+    # sin esperar a que la comprobación de salud lo marque como caído
+    retries 2
+    option  redispatch 1
     timeout connect 5s
     timeout client  30s
     timeout server  30s
